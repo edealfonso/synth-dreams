@@ -5,7 +5,9 @@
 
 export function initMap() {
 
-    $('#map').removeClass('initial');
+    // the image is loaded once the page is visible, so it does not compete with the cover
+    const src = $('#map').data('src');
+    if (src) $('#map').css('background-image', `url('${src}')`);
 
     $('.js-activate-map').on('click', () => {
         $('#map').toggleClass('active');

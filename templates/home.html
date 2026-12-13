@@ -18,17 +18,18 @@ template-home
 <div id="body-scroller" class="page-scroller">
 
     <!-- s01 · pinned cover -->
-    <section id="s01-container" class="s01-pinned-cover" style="opacity: 0;">
+    {# 0.01, not 0: the browser leaves fully transparent images out of the Largest Contentful Paint #}
+    <section id="s01-container" class="s01-pinned-cover" style="opacity: 0.01;">
         <div id="s01-cover" class="s01-pinned-cover__cover u-fullheight u-center">
 
             {% if home.s01_logo %}
                 <img class="s01-pinned-cover__logo hidden" src="{{ home.s01_logo|media_url }}" alt="Synth Dreams logo" id="s01-logo">
             {% endif %}
-            {% if home.s01_image and home.s01_image_mobile %}
-                <img class="s01-pinned-cover__bg js-firstload u-desktop-only" fetchpriority="high" src="{{ home.s01_image|media_url }}" alt="">
-                <img class="s01-pinned-cover__bg js-firstload u-mobile-only" fetchpriority="high" src="{{ home.s01_image_mobile|media_url }}" alt="">
-            {% else %}
-                <img class="s01-pinned-cover__bg js-firstload" fetchpriority="high" src="{{ home.s01_image|media_url }}" alt="" id="firstload">
+            {% if home.s01_image %}
+                <picture>
+                    {% if home.s01_image_mobile %}<source media="(max-width: 767px)" srcset="{{ home.s01_image_mobile|media_url }}">{% endif %}
+                    <img class="s01-pinned-cover__bg js-firstload" fetchpriority="high" src="{{ home.s01_image|media_url }}" alt="">
+                </picture>
             {% endif %}
 
             <a class="s01-pinned-cover__chevron js-smooth-anchor" href="#s02" id="s01-chevron"><img src="{% static 'img/icon-arrow-down.svg' %}" alt="Scroll down" ></a>
