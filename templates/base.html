@@ -63,7 +63,7 @@
   {% load site_tags %}
   {% get_footer as footer %}
 
-  <div id="map" class="map u-bg-cover initial" style="background-image: url('{{ footer.map|media_url }}');">
+  <div id="map" class="map u-bg-cover" data-src="{{ footer.map|media_url }}">
   </div>
 
   {% cookielaw_banner %}
