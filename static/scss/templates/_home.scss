@@ -7,7 +7,9 @@
     .s01-pinned-cover {
         position: relative;
         z-index: -10;
-        transition: opacity 1s ease-in-out;
+
+        // 0.01, not 0: the browser leaves fully transparent images out of the Largest Contentful Paint
+        opacity: 0.01;
 
         &__logo {
             width: min(70vw, clamp(28rem, 24vw, 40rem));
@@ -33,9 +35,22 @@
             transition: opacity 1s ease-in-out;
         }
 
-        // once revealed, the photo fades toward the white background (the logo stays solid)
-        &.faded .s01-pinned-cover__bg {
-            opacity: 0.45;
+        // step 1 of the reveal: added by the image's own onload, so it does not wait for the bundle.
+        // The fade itself is a Web Animation, started there too: it goes on when the smooth scroll and
+        // the pin move the cover in the DOM (a CSS animation restarts, a transition jumps to the end)
+        &.loaded {
+            opacity: 0.75;
+        }
+
+        // step 2 (added by the JS): full opacity, and the photo fades toward the white
+        // background (the logo stays solid)
+        &.faded {
+            opacity: 1;
+            transition: opacity 1s ease-in-out;
+
+            .s01-pinned-cover__bg {
+                opacity: 0.45;
+            }
         }
         &__chevron {
             width: 2rem;

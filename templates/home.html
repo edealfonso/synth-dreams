@@ -18,8 +18,7 @@ template-home
 <div id="body-scroller" class="page-scroller">
 
     <!-- s01 · pinned cover -->
-    {# 0.01, not 0: the browser leaves fully transparent images out of the Largest Contentful Paint #}
-    <section id="s01-container" class="s01-pinned-cover" style="opacity: 0.01;">
+    <section id="s01-container" class="s01-pinned-cover">
         <div id="s01-cover" class="s01-pinned-cover__cover u-fullheight u-center">
 
             {% if home.s01_logo %}
@@ -28,7 +27,8 @@ template-home
             {% if home.s01_image %}
                 <picture>
                     {% if home.s01_image_mobile %}<source media="(max-width: 767px)" srcset="{{ home.s01_image_mobile|media_url }}">{% endif %}
-                    <img class="s01-pinned-cover__bg js-firstload" fetchpriority="high" src="{{ home.s01_image|media_url }}" alt="">
+                    <img class="s01-pinned-cover__bg" fetchpriority="high" src="{{ home.s01_image|media_url }}" alt=""
+                         onload="const cover = this.closest('.s01-pinned-cover'); cover.classList.add('loaded'); cover.animate([{ opacity: 0.01 }, { opacity: 0.75 }], { duration: 1000, easing: 'ease-in-out' })">
                 </picture>
             {% endif %}
 
