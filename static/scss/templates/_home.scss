@@ -8,9 +8,6 @@
         position: relative;
         z-index: -10;
 
-        // 0.01, not 0: the browser leaves fully transparent images out of the Largest Contentful Paint
-        opacity: 0.01;
-
         &__logo {
             width: min(70vw, clamp(28rem, 24vw, 40rem));
 
@@ -32,26 +29,11 @@
             top: 0;
             left: 0;
             z-index: -2;
-            transition: opacity 1s ease-in-out;
+            // faded toward the white background (the logo stays solid). It is like this from the
+            // start, under the loader: the entry has a single change of tone
+            opacity: 0.45;
         }
 
-        // step 1 of the reveal: added by the image's own onload, so it does not wait for the bundle.
-        // The fade itself is a Web Animation, started there too: it goes on when the smooth scroll and
-        // the pin move the cover in the DOM (a CSS animation restarts, a transition jumps to the end)
-        &.loaded {
-            opacity: 0.75;
-        }
-
-        // step 2 (added by the JS): full opacity, and the photo fades toward the white
-        // background (the logo stays solid)
-        &.faded {
-            opacity: 1;
-            transition: opacity 1s ease-in-out;
-
-            .s01-pinned-cover__bg {
-                opacity: 0.45;
-            }
-        }
         &__chevron {
             width: 2rem;
             height: 2rem;
@@ -79,6 +61,43 @@
                 justify-content: center;
             }
         }
+    }
+
+    // loader of s01: the pulse of the logo, pale, drawn from left to right. It covers the page until
+    // the wave is complete and the photo has arrived.
+    // The wrapper blurs and the drawing is clipped, so the advancing edge is blurred too
+    .s01-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        background-color: $color-bg-loader;
+        transition: opacity 1s ease-in-out, visibility 1s;
+
+        &__blur {
+            width: 74%;
+            filter: blur(3px);
+        }
+        &__wave {
+            width: 100%;
+            fill: $color-accent;
+            opacity: 0.3;
+            animation: s01-loader-draw 4s steps(18) infinite;
+        }
+    }
+
+    // gone once the photo has arrived (.loaded) or, without it, with the logo (.revealed)
+    &:has(.s01-pinned-cover.loaded, .s01-pinned-cover.revealed) .s01-loader {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    @keyframes s01-loader-draw {
+        from { clip-path: inset(-20% 100% -20% 0); }
+        75%, to { clip-path: inset(-20% -5% -20% 0); }
     }
 
     // s02 · parallax with title  /  s03 · statement  /  s04 · video cover

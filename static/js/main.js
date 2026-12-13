@@ -56,7 +56,11 @@ $(function () {
             // back to the top in case the user has already scrolled
             universalYScroll({
                 y: 0,
-                callback: onContentVisible
+                // on the home, not before the loader has drawn its wave and faded out (1 s)
+                callback: () => {
+                    const loaderLeft = window.s01LoaderTimeLeft?.() ?? 0;
+                    setTimeout(onContentVisible, loaderLeft && loaderLeft + 1000);
+                }
             });
 
             onScroll(scrollActions);
