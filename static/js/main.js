@@ -19,7 +19,7 @@ import { initSmoothScroll, getScrollTop, onScroll, universalYScroll } from './co
 import { loadAllAnimations } from './animations';
 import { checkLocationHash, initSmoothAnchors } from './features/anchors';
 import { checkVideos } from './features/autovideo';
-import { initFirstContentfulSection, revealSecondContentfulSection, releaseScroll } from './features/cover';
+import { initScrollHold, revealSecondContentfulSection, releaseScroll } from './features/cover';
 import { checkHeader, checkHeaderTheme, slideHeader } from './features/header';
 import { initMap, closeMap } from './features/map';
 
@@ -37,7 +37,7 @@ $(function () {
     calcScreen();
     initSmoothScroll(); // before creating any ScrollTrigger
     initSmoothAnchors();
-    initFirstContentfulSection();
+    initScrollHold();
 
     // One tick later (jQuery 3 defers a nested ready): lets the layout settle before the
     // ScrollTriggers measure heights. Removing it changes the computed positions.
