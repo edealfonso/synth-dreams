@@ -15,6 +15,28 @@ template-home
 
 {% include 'includes/header.html' %}
 
+{# outside the scroller: smooth-scrollbar moves what is inside, which would restart the drawing #}
+<div class="s01-loader" aria-hidden="true">
+    {# the pulse of the logo icon #}
+    <div class="s01-loader__blur">
+    <svg class="s01-loader__wave" viewBox="0 14.222 64 35.556">
+        <rect x="0" y="42.667" width="21.333" height="7.111"/>
+        <rect x="14.222" y="21.333" width="7.111" height="28.444"/>
+        <rect x="21.333" y="14.222" width="28.444" height="7.111"/>
+        <rect x="42.667" y="14.222" width="7.111" height="28.444"/>
+        <rect x="49.778" y="42.667" width="14.222" height="7.111"/>
+    </svg>
+    </div>
+</div>
+<script>
+    // ms until the wave has been drawn once (0 afterwards): the loader stays at least that long.
+    // 3000 = the drawing part of the s01-loader-draw animation (75% of 4 s)
+    window.s01LoaderTimeLeft = () => {
+        const [draw] = document.querySelector('.s01-loader__wave').getAnimations();
+        return draw ? Math.max(0, 3000 - draw.currentTime) : 0;
+    };
+</script>
+
 <div id="body-scroller" class="page-scroller">
 
     <!-- s01 · pinned cover -->
@@ -28,7 +50,7 @@ template-home
                 <picture>
                     {% if home.s01_image_mobile %}<source media="(max-width: 767px)" srcset="{{ home.s01_image_mobile|media_url }}">{% endif %}
                     <img class="s01-pinned-cover__bg" fetchpriority="high" src="{{ home.s01_image|media_url }}" alt=""
-                         onload="const cover = this.closest('.s01-pinned-cover'); cover.classList.add('loaded'); cover.animate([{ opacity: 0.01 }, { opacity: 0.75 }], { duration: 1000, easing: 'ease-in-out' })">
+                         onload="setTimeout(() => this.closest('.s01-pinned-cover').classList.add('loaded'), s01LoaderTimeLeft())">
                 </picture>
             {% endif %}
 
